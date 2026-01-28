@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Putter Stroke Analyzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <!-- Live Camera -->
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+
+    <!-- Top-left status -->
+    <div id="statusBadge">IDLE</div>
+
+    <!-- Bottom-center main action -->
+    <button id="armButton" class="primary-btn">REC</button>
+
+    <!-- Bottom-right camera selector -->
+    <select id="cameraSelect" class="camera-select"></select>
+
+    <!-- Result overlay -->
+    <div id="resultOverlay" class="hidden">
+      <div class="result-line">
+        <span class="label">Stroke Shape</span>
+        <span id="classification" class="value">—</span>
+      </div>
+      <div class="result-line">
+        <span class="label">Tracking Quality</span>
+        <span id="confidence" class="value">—</span>
+      </div>
+      <button id="restartButton" class="secondary-btn">RESTART</button>
+    </div>
+
+    <!-- Lighting / error warning -->
+    <div id="lightingWarning" class="warning"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
